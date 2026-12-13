@@ -19,6 +19,9 @@ RUN chmod +x /entrypoint.sh
 # Copia código da aplicação
 COPY . .
 
+# Diretório do projeto Django (onde ficam manage.py e config/)
+WORKDIR /app/backend
+
 # Porta do Gunicorn
 EXPOSE 8000
 
