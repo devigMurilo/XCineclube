@@ -12,9 +12,11 @@ https://docs.djangoproject.com/en/6.1/ref/settings/
 import os
 from pathlib import Path
 from datetime import timedelta
+from dotenv import load_dotenv
 
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
 BASE_DIR = Path(__file__).resolve().parent.parent
+load_dotenv(BASE_DIR.parent / ".env")
 
 # Rest Framework settings
 REST_FRAMEWORK = {
@@ -51,12 +53,19 @@ CORS_ALLOWED_ORIGINS = [
 # See https://docs.djangoproject.com/en/6.1/howto/deployment/checklist/
 
 # SECURITY WARNING: keep the secret key used in production secret!
-SECRET_KEY = 'django-insecure-_=vk)8ifvpsz_=xj$+g6twp0ax=rpb^ees56#xo8_az0k3upqw'
+SECRET_KEY = os.getenv(
+    'SECRET_KEY',
+    'django-insecure-_=vk)8ifvpsz_=xj$+g6twp0ax=rpb^ees56#xo8_az0k3upqw',
+)
 
 # SECURITY WARNING: don't run with debug turned on in production!
-DEBUG = True
+DEBUG = os.getenv('DEBUG', 'True').lower() in ('true', '1', 'yes')
 
-ALLOWED_HOSTS = []
+ALLOWED_HOSTS = [
+    host.strip()
+    for host in os.getenv('ALLOWED_HOSTS', '').split(',')
+    if host.strip()
+]
 
 
 # Application definition
@@ -111,7 +120,20 @@ WSGI_APPLICATION = 'config.wsgi.application'
 # https://docs.djangoproject.com/en/6.1/ref/settings/#databases
 
 
-if os.getenv("DB_ENGINE") == "mysql":  # MariaDB
+db_engine = os.getenv("DB_ENGINE")
+
+if db_engine == "postgresql":
+    DATABASES = {
+        "default": {
+            "ENGINE": "django.db.backends.postgresql",
+            "NAME": os.getenv("DB_NAME"),
+            "USER": os.getenv("DB_USER"),
+            "PASSWORD": os.getenv("DB_PASSWORD"),
+            "HOST": os.getenv("DB_HOST", "db"),
+            "PORT": os.getenv("DB_PORT", "5432"),
+        }
+    }
+elif db_engine == "mysql":  # MariaDB
     DATABASES = {
         "default": {
             "ENGINE": "django.db.backends.mysql",
@@ -119,8 +141,8 @@ if os.getenv("DB_ENGINE") == "mysql":  # MariaDB
             "NAME": os.getenv("DB_NAME"),
             "USER": os.getenv("DB_USER"),
             "PASSWORD": os.getenv("DB_PASSWORD"),
-            "HOST": "localhost",
-            "PORT": "3306",
+            "HOST": os.getenv("DB_HOST", "localhost"),
+            "PORT": os.getenv("DB_PORT", "3306"),
         }
     }
 else:  # SQLite
