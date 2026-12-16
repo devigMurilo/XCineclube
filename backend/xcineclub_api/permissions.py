@@ -2,7 +2,11 @@ from rest_framework.permissions import SAFE_METHODS, BasePermission
 
 
 class SomenteAdminEscreve(BasePermission):
-    """Leitura pública; criação, edição e exclusão apenas para administradores."""
+    """Permite GET, HEAD e OPTIONS sem autenticação.
+
+    Os demais métodos exigem um usuário com is_staff=True.
+    A verificação vale para a requisição inteira, sem consultar o objeto.
+    """
 
     def has_permission(self, request, view):
         if request.method in SAFE_METHODS:
