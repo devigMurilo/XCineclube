@@ -1,0 +1,58 @@
+:root {
+  /* Fundos */
+  --bg-primary: #0b0d12;
+  --bg-surface: #141822;
+  --bg-elevated: #1c2230;
+  --bg-glass: rgba(11, 13, 18, 0.86);
+
+  /* Textos */
+  --text-primary: #f4f1ea;
+  --text-secondary: #b5bac7;
+  --text-muted: #7c8396;
+
+  /* Acento principal (Marquee Gold) */
+  --accent-gold: #e5b54f;
+  --accent-gold-hover: #f0c66b;
+  --accent-gold-soft: rgba(229, 181, 79, 0.14);
+  --accent-gold-border: rgba(229, 181, 79, 0.35);
+
+  /* Semânticos */
+  --color-success: #2ecc71;
+  --color-success-soft: rgba(46, 204, 113, 0.14);
+  --color-danger: #d93848;
+  --color-danger-soft: rgba(217, 56, 72, 0.15);
+  --color-info: #3b82f6;
+  --color-info-soft: rgba(59, 130, 246, 0.15);
+  --color-warning: #f59e0b;
+  --color-warning-soft: rgba(245, 158, 11, 0.15);
+
+  /* Classificação indicativa (DJCTQ) */
+  --rating-l: #16a34a;
+  --rating-10: #2563eb;
+  --rating-12: #eab308;
+  --rating-14: #f97316;
+  --rating-16: #dc2626;
+  --rating-18: #18181b;
+
+  /* Bordas e sombras */
+  --border-subtle: rgba(255, 255, 255, 0.08);
+  --border-strong: rgba(255, 255, 255, 0.16);
+  --shadow-sm: 0 4px 12px rgba(0, 0, 0, 0.35);
+  --shadow-md: 0 10px 30px rgba(0, 0, 0, 0.45);
+  --shadow-lg: 0 20px 50px rgba(0, 0, 0, 0.65);
+
+  /* Tipografia */
+  --font-display: 'Playfair Display', Georgia, serif;
+  --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+
+  /* Raios */
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 16px;
+  --radius-xl: 22px;
+
+  /* Layout */
+  --container-max: 1180px;
+  --nav-height: 68px;
+}
