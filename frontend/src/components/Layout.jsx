@@ -2,7 +2,6 @@ import { useEffect, useState } from 'react';
 import { Link, NavLink, Outlet, useLocation } from 'react-router-dom';
 import {
   CalendarDays,
-  Clapperboard,
   DoorOpen,
   Film,
   Menu,
@@ -30,13 +29,31 @@ export function Layout() {
     <div className="app-shell">
       <header className="navbar">
         <div className="container navbar-inner">
-          <Link to="/" className="brand">
-            <span className="brand-mark">
-              <Clapperboard size={20} />
-            </span>
-            <span>
-              X<span className="brand-accent">Cineclube</span>
-            </span>
+          <Link to="/" className="brand" aria-label="XCineclube — Página inicial">
+            <svg
+              className="brand-logo-svg"
+              viewBox="0 0 202 38"
+              height="34"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+              role="img"
+              aria-label="XCineclube"
+            >
+              <path d="M3 3H12.5L33 35H23.5L3 3Z" fill="#e10000" />
+              <path d="M23.5 3H33L24.25 16.66L19.5 9.24L23.5 3Z" fill="#e10000" />
+              <path d="M11.75 21.34L16.5 28.76L12.5 35H3L11.75 21.34Z" fill="#e10000" />
+              <text
+                x="43"
+                y="27"
+                fill="#ffffff"
+                fontFamily="'Plus Jakarta Sans', system-ui, -apple-system, sans-serif"
+                fontWeight="800"
+                fontSize="22"
+                letterSpacing="0.06em"
+              >
+                CINECLUBE
+              </text>
+            </svg>
           </Link>
 
           <button

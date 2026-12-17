@@ -12,9 +12,6 @@ body {
   margin: 0;
   min-height: 100vh;
   background-color: var(--bg-primary);
-  background-image:
-    radial-gradient(circle at 15% 0%, rgba(229, 181, 79, 0.07), transparent 42%),
-    radial-gradient(circle at 85% 10%, rgba(217, 56, 72, 0.06), transparent 36%);
   color: var(--text-primary);
   font-family: var(--font-sans);
   font-size: 16px;
@@ -117,33 +114,33 @@ textarea {
 }
 
 .btn-primary {
-  background: var(--accent-gold);
-  color: #0b0d12;
+  background: var(--accent-primary);
+  color: var(--accent-on-primary);
 }
 
 .btn-primary:hover:not(:disabled) {
-  background: var(--accent-gold-hover);
+  background: var(--accent-primary-hover);
 }
 
 .btn-secondary {
   background: var(--bg-elevated);
   color: var(--text-primary);
-  border-color: var(--border-strong);
+  border-color: var(--border-subtle);
 }
 
 .btn-secondary:hover:not(:disabled) {
-  background: #252c3e;
-  border-color: rgba(255, 255, 255, 0.28);
+  background: #1f1f1f;
+  border-color: var(--border-strong);
 }
 
 .btn-danger {
   background: var(--color-danger-soft);
-  color: #ff7a86;
-  border-color: rgba(217, 56, 72, 0.45);
+  color: #ff6b6b;
+  border-color: var(--accent-primary-border);
 }
 
 .btn-danger:hover:not(:disabled) {
-  background: var(--color-danger);
+  background: var(--accent-primary);
   color: #ffffff;
 }
 
@@ -207,8 +204,8 @@ textarea {
 .select:focus,
 .textarea:focus {
   outline: none;
-  border-color: var(--accent-gold);
-  box-shadow: 0 0 0 3px rgba(229, 181, 79, 0.18);
+  border-color: var(--accent-primary);
+  box-shadow: 0 0 0 3px rgba(225, 0, 0, 0.25);
 }
 
 .input::placeholder,
@@ -221,14 +218,14 @@ textarea {
 }
 
 .input-error:focus {
-  box-shadow: 0 0 0 3px rgba(217, 56, 72, 0.2);
+  box-shadow: 0 0 0 3px rgba(225, 0, 0, 0.25);
 }
 
 .field-errors {
   margin: 0.15rem 0 0;
   padding: 0;
   list-style: none;
-  color: #ff7a86;
+  color: #ff6b6b;
   font-size: 0.84rem;
   display: flex;
   flex-direction: column;
@@ -247,14 +244,14 @@ textarea {
 }
 
 .alert-error {
-  background: var(--color-danger-soft);
-  border-color: rgba(217, 56, 72, 0.4);
-  color: #ffd5d9;
+  background: var(--accent-primary-soft);
+  border-color: var(--accent-primary-border);
+  color: #ffd4d4;
 }
 
 .alert-success {
   background: var(--color-success-soft);
-  border-color: rgba(46, 204, 113, 0.4);
+  border-color: rgba(34, 197, 94, 0.4);
   color: #c8f7dc;
 }
 
@@ -265,9 +262,9 @@ textarea {
 }
 
 .alert-warning {
-  background: var(--color-warning-soft);
-  border-color: rgba(245, 158, 11, 0.4);
-  color: #fde68a;
+  background: var(--accent-primary-soft);
+  border-color: var(--accent-primary-border);
+  color: #ffd4d4;
 }
 
 /* Filtros */
@@ -318,14 +315,14 @@ textarea {
 
 .movie-card:hover {
   transform: translateY(-4px);
-  border-color: var(--accent-gold-border);
+  border-color: var(--accent-primary-border);
   box-shadow: var(--shadow-md);
 }
 
 .movie-poster-wrap {
   position: relative;
   aspect-ratio: 2 / 3;
-  background: linear-gradient(155deg, #171d2b 0%, #0d1018 100%);
+  background: linear-gradient(155deg, #141414 0%, #080808 100%);
   overflow: hidden;
 }
 
@@ -425,13 +422,13 @@ textarea {
 .status-utilizada {
   background: var(--color-success-soft);
   color: #7ee8aa;
-  border: 1px solid rgba(46, 204, 113, 0.35);
+  border: 1px solid rgba(34, 197, 94, 0.35);
 }
 
 .status-cancelada {
   background: var(--color-danger-soft);
   color: #ff8e99;
-  border: 1px solid rgba(217, 56, 72, 0.35);
+  border: 1px solid var(--accent-primary-border);
 }
 
 .tag {
@@ -447,10 +444,11 @@ textarea {
   font-weight: 600;
 }
 
-.tag-gold {
-  background: var(--accent-gold-soft);
-  border-color: var(--accent-gold-border);
-  color: var(--accent-gold-hover);
+.tag-gold,
+.tag-accent {
+  background: var(--accent-primary-soft);
+  border-color: var(--accent-primary-border);
+  color: #ff4d4d;
 }
 
 /* Estrelas */
@@ -458,7 +456,7 @@ textarea {
   display: inline-flex;
   align-items: center;
   gap: 0.25rem;
-  color: var(--accent-gold);
+  color: var(--accent-primary);
 }
 
 .star-btn {
@@ -473,7 +471,7 @@ textarea {
 
 .star-btn.active,
 .star-btn:hover {
-  color: var(--accent-gold);
+  color: var(--accent-primary);
   transform: scale(1.08);
 }
 
@@ -537,7 +535,7 @@ textarea {
 }
 
 .session-row-clickable:hover {
-  border-color: var(--accent-gold-border);
+  border-color: var(--accent-primary-border);
   background: var(--bg-elevated);
 }
 
@@ -555,7 +553,7 @@ textarea {
   font-family: var(--font-mono);
   font-size: 1.2rem;
   font-weight: 700;
-  color: var(--accent-gold);
+  color: var(--accent-primary);
 }
 
 .session-date {
@@ -588,13 +586,13 @@ textarea {
 }
 
 .day-pill:hover {
-  border-color: var(--accent-gold-border);
+  border-color: var(--accent-primary-border);
 }
 
 .day-pill.active {
-  background: var(--accent-gold);
-  border-color: var(--accent-gold);
-  color: #0b0d12;
+  background: var(--accent-primary);
+  border-color: var(--accent-primary);
+  color: var(--accent-on-primary);
 }
 
 .day-pill-weekday {
@@ -642,9 +640,9 @@ textarea {
 }
 
 .tab-btn.active {
-  background: var(--accent-gold);
-  border-color: var(--accent-gold);
-  color: #0b0d12;
+  background: var(--accent-primary);
+  border-color: var(--accent-primary);
+  color: var(--accent-on-primary);
 }
 
 .subtabs {
@@ -666,9 +664,9 @@ textarea {
 }
 
 .subtab-btn.active {
-  background: var(--bg-elevated);
-  border-color: var(--accent-gold-border);
-  color: var(--accent-gold-hover);
+  background: var(--accent-primary-soft);
+  border-color: var(--accent-primary-border);
+  color: #ffffff;
 }
 
 /* Ingresso (S3) */
@@ -679,7 +677,7 @@ textarea {
 
 .ticket-card {
   background: var(--bg-surface);
-  border: 1px solid var(--accent-gold-border);
+  border: 1px solid var(--accent-primary-border);
   border-radius: var(--radius-xl);
   overflow: hidden;
   box-shadow: var(--shadow-lg);
@@ -687,7 +685,7 @@ textarea {
 
 .ticket-header {
   padding: 1.5rem;
-  background: linear-gradient(135deg, rgba(229, 181, 79, 0.16), rgba(28, 34, 48, 0.9));
+  background: linear-gradient(135deg, rgba(225, 0, 0, 0.18), #141414);
   border-bottom: 2px dashed var(--border-strong);
   display: flex;
   flex-wrap: wrap;
@@ -711,7 +709,7 @@ textarea {
   gap: 0.75rem;
   padding: 1.15rem;
   background: #ffffff;
-  color: #0b0d12;
+  color: #000000;
   border-radius: var(--radius-lg);
   box-shadow: var(--shadow-md);
 }
@@ -721,7 +719,7 @@ textarea {
   font-size: 1.45rem;
   font-weight: 700;
   letter-spacing: 0.14em;
-  color: #0b0d12;
+  color: #000000;
 }
 
 .ticket-details-grid {
@@ -763,7 +761,7 @@ textarea {
   width: 36px;
   height: 36px;
   border: 3px solid rgba(255, 255, 255, 0.14);
-  border-top-color: var(--accent-gold);
+  border-top-color: var(--accent-primary);
   border-radius: 50%;
   animation: spin 0.75s linear infinite;
 }
@@ -806,7 +804,7 @@ textarea {
 .modal-backdrop {
   position: fixed;
   inset: 0;
-  background: rgba(5, 7, 11, 0.75);
+  background: rgba(0, 0, 0, 0.82);
   backdrop-filter: blur(4px);
   display: flex;
   align-items: center;

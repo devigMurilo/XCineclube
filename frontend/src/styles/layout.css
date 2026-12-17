@@ -25,26 +25,13 @@
 .brand {
   display: inline-flex;
   align-items: center;
-  gap: 0.65rem;
-  font-family: var(--font-display);
-  font-size: 1.35rem;
-  font-weight: 700;
-  color: var(--text-primary);
+  line-height: 1;
 }
 
-.brand-mark {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 36px;
-  height: 36px;
-  border-radius: var(--radius-md);
-  background: var(--accent-gold);
-  color: #0b0d12;
-}
-
-.brand-accent {
-  color: var(--accent-gold);
+.brand-logo-svg {
+  height: 34px;
+  width: auto;
+  display: block;
 }
 
 .nav-links {
@@ -59,10 +46,11 @@
   gap: 0.4rem;
   padding: 0.5rem 0.85rem;
   border-radius: var(--radius-md);
+  border: 1px solid transparent;
   color: var(--text-secondary);
   font-size: 0.92rem;
   font-weight: 600;
-  transition: color 0.16s ease, background-color 0.16s ease;
+  transition: color 0.16s ease, background-color 0.16s ease, border-color 0.16s ease;
 }
 
 .nav-link:hover {
@@ -71,19 +59,22 @@
 }
 
 .nav-link.active {
-  color: var(--accent-gold-hover);
-  background: var(--accent-gold-soft);
+  color: #ffffff;
+  background: var(--accent-primary-soft);
+  border-color: var(--accent-primary-border);
 }
 
 .nav-link-cta {
-  background: var(--accent-gold);
-  color: #0b0d12;
+  background: var(--accent-primary);
+  color: var(--accent-on-primary);
+  border-color: transparent;
 }
 
 .nav-link-cta:hover,
 .nav-link-cta.active {
-  background: var(--accent-gold-hover);
-  color: #0b0d12;
+  background: var(--accent-primary-hover);
+  color: var(--accent-on-primary);
+  border-color: transparent;
 }
 
 .nav-toggle {

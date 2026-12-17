@@ -1,30 +1,37 @@
 :root {
   /* Fundos */
-  --bg-primary: #0b0d12;
-  --bg-surface: #141822;
-  --bg-elevated: #1c2230;
-  --bg-glass: rgba(11, 13, 18, 0.86);
+  --bg-primary: #000000;
+  --bg-surface: #0f0f0f;
+  --bg-elevated: #141414;
+  --bg-glass: rgba(15, 15, 15, 0.94);
 
   /* Textos */
-  --text-primary: #f4f1ea;
-  --text-secondary: #b5bac7;
-  --text-muted: #7c8396;
+  --text-primary: #ffffff;
+  --text-secondary: #a3a3a3;
+  --text-muted: #737373;
 
-  /* Acento principal (Marquee Gold) */
-  --accent-gold: #e5b54f;
-  --accent-gold-hover: #f0c66b;
-  --accent-gold-soft: rgba(229, 181, 79, 0.14);
-  --accent-gold-border: rgba(229, 181, 79, 0.35);
+  /* Cor de destaque primária (Vermelho vibrante) */
+  --accent-primary: #e10000;
+  --accent-primary-hover: #ff1a1a;
+  --accent-primary-soft: rgba(225, 0, 0, 0.14);
+  --accent-primary-border: rgba(225, 0, 0, 0.45);
+  --accent-on-primary: #ffffff;
+
+  /* Aliases de retrocompatibilidade */
+  --accent-gold: var(--accent-primary);
+  --accent-gold-hover: var(--accent-primary-hover);
+  --accent-gold-soft: var(--accent-primary-soft);
+  --accent-gold-border: var(--accent-primary-border);
 
   /* Semânticos */
-  --color-success: #2ecc71;
-  --color-success-soft: rgba(46, 204, 113, 0.14);
-  --color-danger: #d93848;
-  --color-danger-soft: rgba(217, 56, 72, 0.15);
+  --color-success: #22c55e;
+  --color-success-soft: rgba(34, 197, 94, 0.14);
+  --color-danger: #e10000;
+  --color-danger-soft: rgba(225, 0, 0, 0.15);
   --color-info: #3b82f6;
   --color-info-soft: rgba(59, 130, 246, 0.15);
-  --color-warning: #f59e0b;
-  --color-warning-soft: rgba(245, 158, 11, 0.15);
+  --color-warning: #ff4d4d;
+  --color-warning-soft: rgba(225, 0, 0, 0.14);
 
   /* Classificação indicativa (DJCTQ) */
   --rating-l: #16a34a;
@@ -35,11 +42,11 @@
   --rating-18: #18181b;
 
   /* Bordas e sombras */
-  --border-subtle: rgba(255, 255, 255, 0.08);
-  --border-strong: rgba(255, 255, 255, 0.16);
-  --shadow-sm: 0 4px 12px rgba(0, 0, 0, 0.35);
-  --shadow-md: 0 10px 30px rgba(0, 0, 0, 0.45);
-  --shadow-lg: 0 20px 50px rgba(0, 0, 0, 0.65);
+  --border-subtle: #262626;
+  --border-strong: #363636;
+  --shadow-sm: 0 4px 12px rgba(0, 0, 0, 0.55);
+  --shadow-md: 0 10px 30px rgba(0, 0, 0, 0.7);
+  --shadow-lg: 0 20px 50px rgba(0, 0, 0, 0.85);
 
   /* Tipografia */
   --font-display: 'Playfair Display', Georgia, serif;
